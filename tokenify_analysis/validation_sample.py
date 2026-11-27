@@ -23,7 +23,7 @@ def _allocate(strata,n):
     return allocation
 
 
-def make_sample(records,*,n=200,seed=42,exclude_manifest=None):
+def eligible_records(records,exclude_manifest=None):
     manifest={} if exclude_manifest is None else exclude_manifest
     allowed={'response_ids','term_ids','term_names','author_ids','model_job_ids'}
     if isinstance(manifest,dict) and 'schema_version' in manifest:
@@ -65,6 +65,11 @@ def make_sample(records,*,n=200,seed=42,exclude_manifest=None):
     def used(row):
         return row['response_id'] in blocked['response_ids'] or row.get('generation_job_id') in model_jobs.get(row['model'],[]) or (row['set']=='terms' and (row['term_id'] in blocked['term_ids'] or ' '.join(str(row.get('term','')).casefold().split()) in blocked['term_names'])) or (row['set']=='expertqa' and row['author_id'] in blocked['author_ids'])
     rows=[r for r in eligible if not used(r)]
+    return rows, len(eligible)
+
+
+def make_sample(records,*,n=200,seed=42,exclude_manifest=None):
+    rows, eligible_count = eligible_records(records,exclude_manifest)
     if n<2 or n>len(rows): raise ValueError(f'Requested {n} responses; {len(rows)} available')
     strata=defaultdict(list)
     for row in rows: strata[(row['model'],row['condition'],row['set'])].append(row)
@@ -95,7 +100,7 @@ def make_sample(records,*,n=200,seed=42,exclude_manifest=None):
                             item_id=row['item_id'],group_id=group,split=assignment[group],
                             stratum_available=len(strata[(row['model'],row['condition'],row['set'])]),
                             stratum_sampled=allocation[(row['model'],row['condition'],row['set'])]))
-    return dict(blind_rows=blind,private_key=private,metadata=dict(seed=seed,n=n,eligible_before_development_exclusions=len(eligible),development_manifest_excluded=len(eligible)-len(rows),
+    return dict(blind_rows=blind,private_key=private,metadata=dict(seed=seed,n=n,eligible_before_development_exclusions=eligible_count,development_manifest_excluded=eligible_count-len(rows),
                 strata=[dict(model=k[0],condition=k[1],set=k[2],available=len(strata[k]),sampled=allocation[k]) for k in sorted(strata)],
                 development_responses=counts['development'],held_out_responses=counts['held_out'],
                 groups=len(groups),split_unit='term for term responses; author for ExpertQA, shared across models and conditions',

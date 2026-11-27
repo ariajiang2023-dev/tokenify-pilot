@@ -175,28 +175,16 @@ validated comprehension from a reading-grade score.
 Independent validation sample
 -----------------------------
 
-After full generation, freeze the sample before prompt tuning:
+The current procedure is in [Validation and generation follow-up](validation_nov27.md).
+Use `tokenify_analysis.validation_lucy` with the complete frozen scored frame,
+model list, prompt hash and development-exclusion manifest. It stratifies by
+model, condition, dataset and predicted label. All 200 responses are validation;
+the first 50 form an independently coded diagnostic checkpoint, not a prompt-
+tuning split. The original `validation_sample` command remains available only
+for reproducing the earlier design.
 
-```sh
-python -m tokenify_analysis.validation_sample \
-  --input inputs/full_responses.jsonl --n 200 --seed 42 \
-  --exclude-manifest inputs/Validation_development_exclusions_v1.json \
-  --output-dir outputs/validation_200
-```
-
-Sampling is proportional across model × condition × dataset strata, with at
-least one response per nonempty stratum. It is deterministic for a fixed input
-and seed. The private key records each stratum's available and sampled counts.
-Development and held-out assignments keep all selected responses from a term,
-or from an ExpertQA author, in one split across models and conditions. Group
-isolation takes priority over an exact 100/100 response count.
-
-Distribute only the three CSVs under `blinded/` to the two coders and adjudicator.
-They contain the question, references, response, and empty coding fields. Model,
-condition, author, original response IDs, split membership, draft labels, judge
-labels, and rationales are absent. Keep `private/` with the analyst. The command
-refuses to overwrite a nonempty output directory. No coding decisions are
-prefilled. Correctness validation requires independent human labels.
+Give coders only their own blinded packets. Keep the private key with the
+analyst; it contains judge labels and inclusion weights. No labels are prefilled.
 
 The exclusion manifest accepts `schema_version: 1` and lists of `response_ids`,
 `term_ids`, `term_names`, and `author_ids`. Exclusions apply across every model

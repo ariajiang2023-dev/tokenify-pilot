@@ -142,8 +142,6 @@ identities, reference orders, ExpertQA author IDs, and first/repeated-run metada
 python -m tokenify_analysis.full_run --input inputs/full_responses.jsonl \
   --judgments inputs/full_judgments.jsonl --compute-text-metrics \
   --output-dir outputs/full_analysis --bootstrap 10000 --seed 42
-python -m tokenify_analysis.validation_sample --input inputs/full_responses.jsonl \
-  --n 200 --seed 42 --output-dir outputs/validation_200
 ```
 
 Check the pilot rerun without changing the workbook:
@@ -175,10 +173,16 @@ protocol.
 
 ## Independent validation
 
-Keep the later 200-response validation separate from the pilot review. Hide
-earlier drafts, judge labels, and judge rationales from both coders and the third
-adjudicator. Freeze the development/held-out split before prompt tuning, and use
-the held-out labels only for final evaluation.
+Follow [the November 27 validation setup](docs/validation_nov27.md): stratify
+200 responses by predicted label, model, cue condition and dataset, then start
+with a shuffled 50-response packet for two independent coders. The remaining
+150 stay reserved for validation. Hide earlier drafts, judge labels and judge
+rationales, and keep the judge fixed. No final sample has been drawn from the
+current single-model, unscored Box export.
+
+The same guide covers the agreed 120-response matched-format check and the
+three-attempt limit for the two remaining capped responses. These are prepared
+jobs and validation tools; they are not completed generation or coding results.
 
 ExpertQA and the pronunciation dictionary retain their source terms. Download
 provenance and the dictionary's redistribution notice are kept under
