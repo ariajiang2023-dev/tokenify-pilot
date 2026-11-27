@@ -109,6 +109,7 @@ class CapResampleTests(unittest.TestCase):
     def test_sequential_stop_and_exhaustion(self):
         got=next_attempts(self.jobs,self.register,[])
         self.assertEqual(got['jobs'][0]['id'],'a_resample_1')
+        self.assertEqual(got['jobs'][0]['generation_job_id'],'a')
         got=next_attempts(self.jobs,self.register,[self.attempt(1)])
         self.assertEqual(got['jobs'][0]['resample_attempt'],2)
         got=next_attempts(self.jobs,self.register,[self.attempt(1),self.attempt(2,False)])

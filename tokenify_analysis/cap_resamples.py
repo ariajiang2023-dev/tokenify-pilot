@@ -39,7 +39,7 @@ def next_attempts(jobs, register, attempts, *, max_attempts=3):
         else:
             index=len(done)+1
             pending.append({**jobmap[base],'id':f'{base}_resample_{index}','resample_of_job_id':base,
-                            'resample_attempt':index,'prior_response_id':capped[base]['response_id']})
+                            'generation_job_id':base,'resample_attempt':index,'prior_response_id':capped[base]['response_id']})
     return dict(jobs=pending,replacements=selected,exhausted=exhausted,
                 selection_rule='First nonempty, naturally finished retry; do not choose by semantic quality or judge score.',
                 status='ready' if pending else ('needs_residual_cap_decision' if exhausted else 'complete'))
