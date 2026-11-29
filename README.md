@@ -130,6 +130,37 @@ schemas are checked against the saved calls. A packaged Run 4 score workbook
 is also verified. Numerical acceptance on a tuned pilot does not replace the
 later independent full-output validation.
 
+## Verify the November 23 v2 raw calls
+
+The November 29 audit independently reproduced **90/90 valid outputs**,
+**54/54 target-score agreement across definition orders**, and **Cohen's kappa
+0.8891928864569083 in each order** against all 54 frozen human target labels.
+It checked the individual raw responses, exact saved requests, prompt and job
+hashes, and run settings. All three binary errors are false positives on parallel
+meaning lists. Full choice-label agreement is 44/45; mention flags differ on
+three answers. These are development-pilot results, not held-out validation.
+
+With Python 3.12, download the original package from Box and run:
+
+```sh
+python scripts/audit_raw_v2.py \
+  --archive inputs/Tokenify_v2_Preflight_20261123.zip \
+  --workbook inputs/Tokenify_blind_review_SIMPLE.xlsx \
+  --out outputs/v2_raw_audit
+```
+
+This standard-library script reads the source files without modifying them and
+makes no model calls. The workbook argument is optional; when supplied, it also
+checks that the current human-label columns still match the frozen run input.
+Outputs include an audit JSON, exact target-score CSV, raw-file checksums, and
+a short interpretation. The script is deliberately pinned to the executed
+November 19 prompt and November 23 run rather than treating any new prompt as
+already validated. Run normally, without Python's `-O` option, so its integrity
+checks remain active. Raw responses and reviewer workbooks stay in Box.
+
+Use the fixed judge in both reference orders and review conflicts. The separate
+200-response check, including choice and mention labels, is still pending.
+
 ## Prepare full-run analysis
 
 The RQ1–RQ3 analysis and independent-validation sampler are ready to consume
