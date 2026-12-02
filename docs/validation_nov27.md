@@ -1,6 +1,9 @@
-# Validation and generation follow-up
+# Historical validation and generation plan (November 27)
 
-This guide records the November 27 plan. See the [December 2 update](format_check_20261202.md) for the completed format check and the first 50 Olmo SFT term responses sampled for blind coding.
+For the current Olmo SFT term-validation workflow, use the [December 2 update](format_check_20261202.md).
+It documents the completed format check and the commands used for the actual
+first-50 draw, which was stratified by cue condition and field pair. The
+November 27 plan below used predicted labels among its strata.
 
 Lucy confirmed that 200 responses is a reasonable starting size. The sample
 will cover predicted labels as well as models, cue conditions and datasets.

@@ -1,11 +1,19 @@
-# Tokenify pilot
+# Tokenify: Discipline-Aware Adaptation in Language Models
 
-Code for the CS769 project **Discipline-Aware Adaptation in Language Models**.
-Team: Kaycie Barron, James Fu, and Xinyi Jiang.
+A CS769 research project by Kaycie Barron, James Fu, and Xinyi Jiang. We
+study how disciplinary cues affect which meaning a language model selects
+for an ambiguous term and whether it preserves the core facts in unrelated
+questions.
 
-The repository contains the original October pilot runner and the November
-workbook-analysis tools. Historical data and rubric text are preserved. Final
-human labels remain in the team's Box workbook.
+## Project status
+
+- **Main generation:** Olmo 3 7B Instruct SFT generation is complete, with 3,042 retained responses.
+- **Format check:** Response-length results are verified for 120 matched term-question pairs. See the [results and reproduction commands](docs/format_check_20261202.md).
+- **Human validation:** The first 50 Olmo SFT term responses have been drawn for blind coding. Target-meaning scores and independent agreement estimates await verification.
+
+The repository includes sanitized pilot materials, analysis and audit tools,
+and aggregate format-check results. The historical pilot human labels and
+the current blind-coding materials are held in the team's project archive.
 
 ## Start here
 
@@ -163,11 +171,12 @@ Use the fixed judge in both reference orders and review conflicts. The separate
 
 ## Prepare full-run analysis
 
-The RQ1–RQ3 analysis and independent-validation sampler are ready to consume
-normalized full outputs. No full generation or new judge run is bundled here.
-See [the input contract and commands](docs/full_run_analysis.md) before Xinyi
-freezes the generation export. The contract preserves response IDs, term/context
-identities, reference orders, ExpertQA author IDs, and first/repeated-run metadata.
+The RQ1–RQ3 tools analyze the frozen Olmo SFT response versions and a matching
+judgment export. Full-generation and judge outputs are held in the team archive.
+Formal semantic results await scoring and verification. The [input contract and
+commands](docs/full_run_analysis.md) describe how these files preserve response
+IDs, term/context identities, reference orders, ExpertQA author IDs, and
+first/repeated-run metadata.
 
 ```sh
 python -m tokenify_analysis.full_run --input inputs/full_responses.jsonl \
