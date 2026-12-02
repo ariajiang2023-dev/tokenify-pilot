@@ -15,6 +15,19 @@ The repository includes sanitized pilot materials, analysis and audit tools,
 and aggregate format-check results. The historical pilot human labels and
 the current blind-coding materials are held in the team's project archive.
 
+## Experiment provenance and contributions
+
+**Xinyi Jiang** ran the Olmo SFT main generation and the 120-pair matched-format
+experiment, and prepared the generation outputs archived by the team. **James Fu**
+contributed downstream analysis, validation sampling and reproducibility audits
+that use archived run outputs. **Kaycie Barron** led the project framing and
+contributed to the study design, pilot coding and report.
+
+[The synthetic full-run example](data/examples/full_run_synthetic.jsonl) is a
+software test fixture. The actual Olmo SFT outputs are in the team archive;
+the [public format-check summary](docs/format_check_20261202.md) reports the
+verified aggregate response-length results.
+
 ## Start here
 
 Use Python 3.12 for the full toolset. From the repository root:

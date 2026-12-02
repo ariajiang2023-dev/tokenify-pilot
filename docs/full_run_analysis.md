@@ -1,10 +1,11 @@
 Full-run analysis contract
 ==========================
 
-The full generation has not been run by these tools. The example under
-`data/examples/` is entirely synthetic and is only a software check.
-The planned primary run uses 60 approved nonpilot terms, each with a standalone
-question and five contexts. The control set must follow the current frozen
+These tools analyze existing generation and judgment files. The
+[example in `data/examples/`](../data/examples/full_run_synthetic.jsonl) is a
+synthetic software test fixture. Xinyi Jiang ran the Olmo SFT main generation;
+the genuine response files are held in the team archive. The main run uses
+60 approved nonpilot terms, each with a standalone question and five contexts. The control set must follow the current frozen
 manifest; the November 15 analysis set has 389 ExpertQA questions after the
 documented pre- and post-generation exclusions. Models are analyzed separately.
 A later decision to drop a model does not require code changes.
