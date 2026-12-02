@@ -5,8 +5,8 @@ It documents the completed format check and the commands used for the actual
 first-50 draw, which was stratified by cue condition and field pair. The
 November 27 plan below used predicted labels among its strata.
 
-Lucy confirmed that 200 responses is a reasonable starting size. The sample
-will cover predicted labels as well as models, cue conditions and datasets.
+Course feedback supported 200 responses as a starting size. The November 27
+plan proposed stratifying by predicted label, model, cue condition and dataset.
 Two coders will work independently on the first 50 before continuing.
 
 ## Draw the sample

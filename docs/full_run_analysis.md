@@ -7,8 +7,8 @@ synthetic software test fixture. Xinyi Jiang ran the Olmo SFT main generation;
 the genuine response files are held in the team archive. The main run uses
 60 approved nonpilot terms, each with a standalone question and five contexts. The control set must follow the current frozen
 manifest; the November 15 analysis set has 389 ExpertQA questions after the
-documented pre- and post-generation exclusions. Models are analyzed separately.
-A later decision to drop a model does not require code changes.
+documented pre- and post-generation exclusions. The current study analysis uses
+Olmo 3 7B Instruct SFT. The analysis tools keep model-specific records separate.
 
 Commands
 --------
@@ -179,9 +179,14 @@ Independent validation sample
 The [December 2 update](format_check_20261202.md#reproduce-the-first-50-term-responses)
 documents the first 50 Olmo SFT term responses actually drawn for blind coding,
 stratified by cue condition and field pair. Use its command to reproduce that
-draw. The section below describes the earlier [November 27 plan](validation_nov27.md)
-and its distinct scored-frame input contract.
-Use `tokenify_analysis.validation_lucy` with the complete frozen scored frame,
+draw. The current script reproduces the initial 50 only. It does not draw the
+planned additional 150.
+
+### Historical November 27 scored-frame workflow
+
+The remaining instructions in this section describe the earlier
+[November 27 plan](validation_nov27.md) and its scored-frame contract.
+That plan uses `tokenify_analysis.validation_lucy` with the complete frozen scored frame,
 model list, prompt hash and development-exclusion manifest. It stratifies by
 model, condition, dataset and predicted label. All 200 responses are validation;
 the first 50 form an independently coded diagnostic checkpoint, not a prompt-

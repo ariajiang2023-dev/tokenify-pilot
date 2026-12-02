@@ -25,17 +25,19 @@ code 0, with 117 natural stops and three outputs reaching the cap.
 These length results apply to the paired bare term questions and the Olmo 3 7B
 Instruct SFT checkpoint. The format intervention combines the turn split and
 assistant acknowledgment. Target-meaning selection awaits rubric scoring and
-verification. The [aggregate audit summary](../data/summary/olmo_sft_format_check_20261202.json)
+verification. The length audit reproduced these counts from the run archive
+and paired comparator records. The [aggregate audit summary](../data/summary/olmo_sft_format_check_20261202.json)
 records counts, caps and paired length statistics for both contrasts.
 
 ## Independent human validation
 
 The first 50 responses were drawn from the frozen main Olmo SFT term batch
 across 18 cue-condition × field-pair strata (14 C0, 18 C1, 18 C2). Two coders
-will independently label the same shuffled responses. The planned target is
-200 responses. A further 150 can be drawn with the same design if the rubric
-and judge prompt stay fixed. If the first batch informs either revision, draw a
-fresh independent sample. Report pre-adjudication human agreement, judge–human
+(Kaycie Barron and James Fu) will independently label the same shuffled responses.
+The planned target is 200 responses. An additional 150 are planned under the same
+design if the rubric and judge prompt stay fixed. If the first batch informs
+either revision, draw a fresh independent sample. The public script reproduces
+the original 50 only; it does not draw the additional 150. Report pre-adjudication human agreement, judge–human
 agreement for each definition order, and the actual numerator and denominator
 for parallel lists misclassified as a selected meaning. ExpertQA factual
 scoring requires a separate validation procedure.
@@ -45,7 +47,9 @@ its project archive.
 
 ## Reproduce the audit and the double-order scoring inputs
 
-Use Python 3.12 and the archived team inputs. The comparator ZIP contains the
+Use Python 3.12 and the team archive in Box. The format-check inputs and
+archive path retain the December 1 setup date; the paired results were
+completed and verified on December 2. The comparator ZIP contains the
 original 512-token C1/C2 response records, pairing table and frozen run plan.
 The raw directory must contain the original capped-at-512 per-job records, so
 their API completion token counts can be checked against the saved responses.
@@ -73,7 +77,10 @@ the separate pairing key. Preparing inputs makes no model calls.
 ## Reproduce the first 50 term responses
 
 Use the same selected main-batch answer versions, development exclusion
-manifest and prior review export used for the December 2 draw.
+manifest and prior review export used for the December 2 draw. This draw uses
+the original `_v1` development exclusions together with the prior-review export.
+The `_v3` exclusions belong to the earlier label-stratified workflow in the
+[November 27 plan](validation_nov27.md).
 
 ```sh
 python scripts/draw_olmo_sft_first50.py \

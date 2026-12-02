@@ -5,15 +5,21 @@ study how disciplinary cues affect which meaning a language model selects
 for an ambiguous term and whether it preserves the core facts in unrelated
 questions.
 
+## Research questions
+
+1. **RQ1 · Warranted adaptation.** Does a disciplinary cue make the model select the target meaning of an ambiguous term?
+2. **RQ2 · Factual invariance.** Does a disciplinary cue change correctness or explanation style on ExpertQA questions whose core answer should stay stable?
+3. **RQ3 · No-cue behavior.** Without a cue, does the model select one meaning, list alternatives, ask for clarification, or give another type of answer? Which field's meaning does it select when it chooses one?
+
+The [prompt conditions](docs/olmo_sft_generation.md#chat-messages) are **C0** (no cue),
+**C1** (explicit matching field), **C2** (coursework cue in a separate turn), and
+**C3** (explicit mismatched field, ExpertQA only).
+
 ## Project status
 
-- **Main generation:** Xinyi Jiang ran Olmo 3 7B Instruct SFT generation. The main batch has 3,042 retained responses.
-- **Format check:** Xinyi Jiang ran the matched-format experiment. Response-length results are verified for 120 term-question and field-cue pairs. See the [results and reproduction commands](docs/format_check_20261202.md).
-- **Human validation:** The first 50 Olmo SFT term responses have been drawn for blind coding. Target-meaning scores and independent agreement estimates await verification.
-
-The repository includes sanitized pilot materials, analysis and audit tools,
-and aggregate format-check results. The historical pilot human labels and
-the current blind-coding materials are held in the team's project archive.
+- **Main generation:** Xinyi Jiang ran Olmo 3 7B Instruct SFT. The main batch retains **3,042 of 3,050 responses**. It includes 1,800 term responses (60 terms × six question variants × five requests) and 1,242 responses across 389 ExpertQA controls (389 C0, 232 C1, 232 C2, and 389 C3). Eight ExpertQA responses were excluded.
+- **Format check:** Holding C1 wording fixed and switching to the two-turn format, including the assistant acknowledgment, shortened **111 of 120 pairs**. The median paired difference was **−182.5 tokens** (−183 among the 116 pairs where both responses stopped naturally). Xinyi Jiang ran the check. The [archive audit](scripts/audit_olmo_sft_format120.py) verifies the inputs and reproduces the [published length summary](docs/format_check_20261202.md).
+- **Human validation:** The [first 50 term responses](docs/format_check_20261202.md#independent-human-validation) have been drawn for independent blind coding by Kaycie Barron and James Fu. The main semantic scores and independent agreement estimates await verification.
 
 ## Experiment provenance and contributions
 
@@ -25,6 +31,25 @@ the current blind-coding materials are held in the team's project archive.
 software test fixture. The actual Olmo SFT outputs are in the team archive;
 the [public format-check summary](docs/format_check_20261202.md) reports the
 verified aggregate response-length results.
+
+## Reproducibility
+
+- **From the public repository:** Run the historical pilot audit, use the synthetic input to test the full-run analysis, and inspect the format-check summary, scripts, and prompt versions.
+- **With the team archive in Box:** Recompute the paired length statistics from source jobs, rebuild both definition orders for all 720 scoring jobs, reproduce the first 50 blind responses, and run the archived Qwen audits. The raw main outputs, blind-coding sheets, and private keys are stored there.
+
+## Judge versions and evidence
+
+| Version | Role and evidence |
+|---|---|
+| November 1 Qwen pilot | Historical development audit. Target scores agreed across orders on 43/54 judgments. |
+| Run 3 | Development rerun using field-name labels. See the [package audit](#audit-a-field-identifier-judge-rerun). |
+| Run 4 | Development rerun with the student cue withheld. See the [Run 4 settings](#audit-a-field-identifier-judge-rerun). |
+| [November 19 preflight prompt](prompts/qwen_preflight_20261119.txt), executed November 23 | 54/54 **binary target-score agreement between the two definition orders**. Each order matched the human labels on 51/54 judgments (κ = 0.8892). Full choice labels agreed between orders on 44/45 responses. These are development-pilot estimates. |
+| [Review-clarified v2](prompts/qwen_review_clarified_v2.txt) | Prompt used to prepare 720 unscored jobs for the 120-pair format check. It explicitly labels parallel lists of distinct definitions as `multiple`. Its format-check scores and independent agreement are pending. |
+
+The first 50 are a blind human-coding sample from the main Olmo SFT term data.
+The sampling draw did not use Qwen labels. The independent validation report
+will identify the exact judge prompt and hash used for comparison.
 
 ## Start here
 
@@ -180,8 +205,9 @@ November 19 prompt and November 23 run rather than treating any new prompt as
 already validated. Run normally, without Python's `-O` option, so its integrity
 checks remain active. Raw responses and reviewer workbooks stay in Box.
 
-Use the fixed judge in both reference orders and review conflicts. The separate
-200-response check, including choice and mention labels, is still pending.
+The separate 200-response validation check, including choice and mention labels,
+is pending. Use the [version table](#judge-versions-and-evidence) to identify
+which conclusions are supported by the November 23 preflight.
 
 ## Prepare full-run analysis
 
