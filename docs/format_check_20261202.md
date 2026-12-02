@@ -2,6 +2,10 @@
 
 ## Design and completed generation
 
+Xinyi Jiang ran the Olmo SFT matched-format experiment and prepared the verified
+output archive. The original C1 and C2 comparators come from Xinyi's main SFT
+generation batch at the original output cap.
+
 The format check uses 60 bare ambiguous-term questions, each paired with its two
 field cues. Original C1 places the explicit cue and question in one user turn.
 Two-turn C1 preserves their wording and places the same assistant acknowledgment

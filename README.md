@@ -7,8 +7,8 @@ questions.
 
 ## Project status
 
-- **Main generation:** Olmo 3 7B Instruct SFT generation is complete, with 3,042 retained responses.
-- **Format check:** Response-length results are verified for 120 matched term-question pairs. See the [results and reproduction commands](docs/format_check_20261202.md).
+- **Main generation:** Xinyi Jiang ran Olmo 3 7B Instruct SFT generation. The main batch has 3,042 retained responses.
+- **Format check:** Xinyi Jiang ran the matched-format experiment. Response-length results are verified for 120 term-question and field-cue pairs. See the [results and reproduction commands](docs/format_check_20261202.md).
 - **Human validation:** The first 50 Olmo SFT term responses have been drawn for blind coding. Target-meaning scores and independent agreement estimates await verification.
 
 The repository includes sanitized pilot materials, analysis and audit tools,
@@ -17,11 +17,9 @@ the current blind-coding materials are held in the team's project archive.
 
 ## Experiment provenance and contributions
 
-**Xinyi Jiang** ran the Olmo SFT main generation and the 120-pair matched-format
-experiment, and prepared the generation outputs archived by the team. **James Fu**
-contributed downstream analysis, validation sampling and reproducibility audits
-that use archived run outputs. **Kaycie Barron** led the project framing and
-contributed to the study design, pilot coding and report.
+- **Xinyi Jiang** developed the statistical analysis plan, prepared study inputs, ran the GPT pilot and the November 23 Qwen v2 judging batch, ran the Olmo SFT main generation and 120-pair format check, and prepared the archived outputs. Xinyi also drew the first 50 Olmo SFT term responses for blind coding.
+- **Kaycie Barron** led the project and developed its framing, research questions, literature review, and proposal. Kaycie selected 20 terms and second-reviewed another 20, independently coded the pilot as the second reviewer, contributed to agreement analysis and review decisions, set up Google Cloud and Gemini, and drafted and revised the report and poster.
+- **James Fu** contributed to experimental design, cue and term review, pilot adjudication, ExpertQA scoring, and validation planning. James integrated analysis and sampling code and independently audited archived judge and SFT outputs.
 
 [The synthetic full-run example](data/examples/full_run_synthetic.jsonl) is a
 software test fixture. The actual Olmo SFT outputs are in the team archive;
@@ -153,7 +151,7 @@ later independent full-output validation.
 
 ## Verify the November 23 v2 raw calls
 
-The November 29 audit independently reproduced **90/90 valid outputs**,
+Xinyi Jiang ran the November 23 Qwen v2 judging batch. James Fu's November 29 audit independently reproduced **90/90 valid outputs**,
 **54/54 target-score agreement across definition orders**, and **Cohen's kappa
 0.8891928864569083 in each order** against all 54 frozen human target labels.
 It checked the individual raw responses, exact saved requests, prompt and job
@@ -210,6 +208,9 @@ they do not verify the raw run. The package reports when current workbook
 columns still match the archived run.
 
 ## Historical generation and judging
+
+Xinyi Jiang ran the original GPT pilot generation. Kaycie Barron provided a
+second, blinded human coding pass, and James Fu contributed adjudication.
 
 Export the original judge jobs without an API call:
 

@@ -4,6 +4,11 @@ Historical pilot guide (November 1 baseline)
 This guide describes the preserved historical runner. For the current analysis
 commands and repository layout, use the root README.md.
 
+Xinyi Jiang ran the original GPT pilot generation and performed the first
+response review. Kaycie Barron independently coded the pilot as the second
+reviewer and contributed to agreement analysis. James Fu contributed pilot
+adjudication.
+
 Tokenify pilot
 ==============
 
