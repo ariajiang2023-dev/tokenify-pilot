@@ -176,7 +176,11 @@ validated comprehension from a reading-grade score.
 Independent validation sample
 -----------------------------
 
-The current procedure is in [Validation and generation follow-up](validation_nov27.md).
+The [December 2 update](format_check_20261202.md#reproduce-the-first-50-term-responses)
+documents the first 50 Olmo SFT term responses actually drawn for blind coding,
+stratified by cue condition and field pair. Use its command to reproduce that
+draw. The section below describes the earlier [November 27 plan](validation_nov27.md)
+and its distinct scored-frame input contract.
 Use `tokenify_analysis.validation_lucy` with the complete frozen scored frame,
 model list, prompt hash and development-exclusion manifest. It stratifies by
 model, condition, dataset and predicted label. All 200 responses are validation;

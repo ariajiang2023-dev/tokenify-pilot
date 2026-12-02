@@ -64,6 +64,8 @@ becoming a score of zero.
 | `tokenify_analysis/` | Workbook statistics, Qwen audit, and ExpertQA reference review |
 | `data/pilot_v1/` | Original sanitized requests, responses, judgments, cues, and selection indices |
 | `prompts/rubric_v1.txt` | Unchanged historical evaluator instructions |
+| [Olmo SFT generation templates and settings](docs/olmo_sft_generation.md) | C0–C3, two-turn C1, and the archived generation settings |
+| [November 19 Qwen preflight prompt](prompts/qwen_preflight_20261119.txt) | Exact prompt executed in the November 23 preflight |
 | [`prompts/qwen_review_clarified_v2.txt`](prompts/qwen_review_clarified_v2.txt) | Frozen Qwen prompt for the 120-pair format-check scoring jobs |
 | `scripts/prepare_resources.py` | Explicit download and verification of public analysis resources |
 | `tests/` | Portable tests and a separate workbook-integration suite |
@@ -152,7 +154,7 @@ later independent full-output validation.
 
 ## Verify the November 23 v2 raw calls
 
-Xinyi Jiang ran the November 23 Qwen v2 judging batch. James Fu's November 29 audit independently reproduced **90/90 valid outputs**,
+Xinyi Jiang ran the November 23 Qwen v2 judging batch with the [frozen November 19 prompt](prompts/qwen_preflight_20261119.txt). James Fu's November 29 audit independently reproduced **90/90 valid outputs**,
 **54/54 target-score agreement across definition orders**, and **Cohen's kappa
 0.8891928864569083 in each order** against all 54 frozen human target labels.
 It checked the individual raw responses, exact saved requests, prompt and job
