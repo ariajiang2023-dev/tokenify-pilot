@@ -211,8 +211,8 @@ analysis await verified labels. ExpertQA factual scoring needs a separate
 validation sample.
 
 The [December 2 matched-format update](docs/format_check_20261202.md) records
-the completed 120-case Olmo SFT check and its aggregate response-length
-results. The [November 27 guide](docs/validation_nov27.md) describes the
+the completed 120-case Olmo SFT check, its aggregate response-length results,
+and commands to reproduce the audit, double-order scoring inputs, and blind sample. The [November 27 guide](docs/validation_nov27.md) describes the
 earlier label-stratified plan and the capped-response follow-up.
 
 ExpertQA and the pronunciation dictionary retain their source terms. Download

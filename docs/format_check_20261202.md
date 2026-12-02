@@ -35,3 +35,47 @@ scoring requires a separate validation procedure.
 
 The team retains raw responses, judge inputs, and blind coding materials in
 its project archive.
+
+## Reproduce the audit and the double-order scoring inputs
+
+Use Python 3.12 and the archived team inputs. The comparator ZIP contains the
+original 512-token C1/C2 response records, pairing table and frozen run plan.
+The raw directory must contain the original capped-at-512 per-job records, so
+their API completion token counts can be checked against the saved responses.
+Run without Python's `-O` option.
+
+```sh
+python scripts/audit_olmo_sft_format120.py \
+  --generation inputs/Tokenify_Olmo_SFT_Format_Check_120_20261201.tar.gz \
+  --comparators inputs/Tokenify_120_Format_Check_20261201.zip \
+  --original-raw inputs/olmo_sft_original_512
+```
+
+The script verifies the archive and matched prompts, then prints the JSON
+summary linked above. With the same arguments plus
+`--judge-prompt inputs/judge_prompt.txt --judge-output outputs/format120_judge`,
+it also reconstructs the 720 unscored jobs and the 360-row pairing key. Use
+the frozen review-clarified v2 prompt from the team's scoring package. Its
+SHA-256 is checked before any jobs are written. The judge messages carry the
+term, definitions and answer while condition and target labels are stored in
+the separate pairing key. Preparing inputs makes no model calls.
+
+## Reproduce the first 50 term responses
+
+Use the same selected main-batch answer versions, development exclusion
+manifest and prior review export used for the December 2 draw.
+
+```sh
+python scripts/draw_olmo_sft_first50.py \
+  --responses inputs/responses_primary_extended.jsonl \
+  --exclusions inputs/Validation_development_exclusions_v1.json \
+  --reviews inputs/human_review_annotations.jsonl \
+  --output-dir outputs/validation_first50
+```
+
+The draw uses seed 42, two responses per nonempty stratum, and proportional
+allocation of the remaining slots. It writes a blank coding CSV under
+`blinded/` and the join key, allocation, and input hashes under `private/`.
+Distribute only the blinded sheet. Import generated text columns as text when
+opening the CSV in a spreadsheet. This script reproduces the first 50, with
+the separate November 27 code retained for the earlier label-stratified plan.
