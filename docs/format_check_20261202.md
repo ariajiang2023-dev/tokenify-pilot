@@ -57,10 +57,12 @@ python scripts/audit_olmo_sft_format120.py \
 
 The script verifies the archive and matched prompts, then prints the JSON
 summary linked above. With the same arguments plus
-`--judge-prompt inputs/judge_prompt.txt --judge-output outputs/format120_judge`,
-it also reconstructs the 720 unscored jobs and the 360-row pairing key. Use
-the frozen review-clarified v2 prompt from the team's scoring package. Its
-SHA-256 is checked before any jobs are written. The judge messages carry the
+`--judge-prompt prompts/qwen_review_clarified_v2.txt --judge-output outputs/format120_judge`,
+it also reconstructs the 720 unscored jobs and the 360-row pairing key. The
+[committed prompt](../prompts/qwen_review_clarified_v2.txt) is byte-identical
+to the review-clarified v2 prompt in the team's format-check scoring package.
+Its SHA-256 is checked before jobs are written. The separate November 23 raw-call
+audit uses the prompt saved with that earlier preflight run. The judge messages carry the
 term, definitions and answer while condition and target labels are stored in
 the separate pairing key. Preparing inputs makes no model calls.
 

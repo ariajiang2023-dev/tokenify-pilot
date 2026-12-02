@@ -64,6 +64,7 @@ becoming a score of zero.
 | `tokenify_analysis/` | Workbook statistics, Qwen audit, and ExpertQA reference review |
 | `data/pilot_v1/` | Original sanitized requests, responses, judgments, cues, and selection indices |
 | `prompts/rubric_v1.txt` | Unchanged historical evaluator instructions |
+| [`prompts/qwen_review_clarified_v2.txt`](prompts/qwen_review_clarified_v2.txt) | Frozen Qwen prompt for the 120-pair format-check scoring jobs |
 | `scripts/prepare_resources.py` | Explicit download and verification of public analysis resources |
 | `tests/` | Portable tests and a separate workbook-integration suite |
 | `docs/historical_pilot.rst` | Historical generation settings, provider commands, and provenance |
