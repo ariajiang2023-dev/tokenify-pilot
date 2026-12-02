@@ -204,16 +204,16 @@ protocol.
 
 ## Independent validation
 
-Follow [the November 27 validation setup](docs/validation_nov27.md): stratify
-200 responses by predicted label, model, cue condition and dataset, then start
-with a shuffled 50-response packet for two independent coders. The remaining
-150 stay reserved for validation. Hide earlier drafts, judge labels and judge
-rationales, and keep the judge fixed. No final sample has been drawn from the
-current single-model, unscored Box export.
+The main analysis uses Olmo 3 7B Instruct SFT. The first 50 term responses
+have been drawn, stratified by cue condition and field pair, for independent
+blind coding. The planned 200-response term validation and the full semantic
+analysis await verified labels. ExpertQA factual scoring needs a separate
+validation sample.
 
-The same guide covers the agreed 120-response matched-format check and the
-three-attempt limit for the two remaining capped responses. These are prepared
-jobs and validation tools; they are not completed generation or coding results.
+The [December 2 matched-format update](docs/format_check_20261202.md) records
+the completed 120-case Olmo SFT check and its aggregate response-length
+results. The [November 27 guide](docs/validation_nov27.md) describes the
+earlier label-stratified plan and the capped-response follow-up.
 
 ExpertQA and the pronunciation dictionary retain their source terms. Download
 provenance and the dictionary's redistribution notice are kept under

@@ -1,0 +1,75 @@
+{
+  "progress": {
+    "updated_utc": "2026-12-02T21:26:09.977644+00:00",
+    "total": 120,
+    "saved": 120,
+    "by_status": {
+      "ok": 117,
+      "truncated": 3
+    },
+    "not_started": 0,
+    "analysis_records": 120
+  },
+  "arms": {
+    "two_turn_C1": {
+      "n": 120,
+      "capped": 3,
+      "median_tokens": 93.5,
+      "median_words": 80.5
+    },
+    "C1": {
+      "n": 120,
+      "capped": 1,
+      "median_tokens": 305.5,
+      "median_words": 219
+    },
+    "C2": {
+      "n": 120,
+      "capped": 0,
+      "median_tokens": 82,
+      "median_words": 70
+    }
+  },
+  "comparisons": {
+    "format": {
+      "all": {
+        "n": 120,
+        "median_delta_tokens": -182.5,
+        "median_delta_words": -126,
+        "mean_delta_tokens": -178.59,
+        "shorter": 111,
+        "equal": 0,
+        "longer": 9
+      },
+      "both_finished": {
+        "n": 116,
+        "median_delta_tokens": -183,
+        "median_delta_words": -127.5,
+        "mean_delta_tokens": -184.97,
+        "shorter": 110,
+        "equal": 0,
+        "longer": 6
+      }
+    },
+    "wording": {
+      "all": {
+        "n": 120,
+        "median_delta_tokens": -14,
+        "median_delta_words": -12,
+        "mean_delta_tokens": -37.08,
+        "shorter": 76,
+        "equal": 3,
+        "longer": 41
+      },
+      "both_finished": {
+        "n": 117,
+        "median_delta_tokens": -13,
+        "median_delta_words": -12,
+        "mean_delta_tokens": -28.62,
+        "shorter": 73,
+        "equal": 3,
+        "longer": 41
+      }
+    }
+  }
+}

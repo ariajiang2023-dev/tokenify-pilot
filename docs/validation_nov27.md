@@ -1,5 +1,7 @@
 # Validation and generation follow-up
 
+This guide records the November 27 plan. See the [December 2 update](format_check_20261202.md) for the completed format check and the first 50 Olmo SFT term responses sampled for blind coding.
+
 Lucy confirmed that 200 responses is a reasonable starting size. The sample
 will cover predicted labels as well as models, cue conditions and datasets.
 Two coders will work independently on the first 50 before continuing.
