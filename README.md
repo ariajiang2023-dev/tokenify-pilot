@@ -25,7 +25,7 @@ The [prompt conditions](docs/olmo_sft_generation.md#chat-messages) are **C0** (n
 
 - **Xinyi Jiang** developed the statistical analysis plan, prepared study inputs, ran the GPT pilot and the November 23 Qwen v2 judging batch, ran the Olmo SFT main generation and 120-pair format check, and prepared the archived outputs. Xinyi also drew the first 50 Olmo SFT term responses for blind coding.
 - **Kaycie Barron** led the project and developed its framing, research questions, literature review, and proposal. Kaycie selected 20 terms and second-reviewed another 20, independently coded the pilot as the second reviewer, contributed to agreement analysis and review decisions, set up Google Cloud and Gemini, and drafted and revised the report and poster.
-- **James Fu** contributed to experimental design, cue and term review, pilot adjudication, ExpertQA scoring, and validation planning. James integrated analysis and sampling code and independently audited archived judge and SFT outputs.
+- **James Fu** contributed to experimental design, cue and term review, pilot adjudication, ExpertQA scoring, and validation planning. James integrated analysis and sampling code and independently audited archived judge and SFT outputs. He checked the first-50 sampling exclusions and prepared the agreed replacement v2 packet and its sampling record.
 
 [The synthetic full-run example](data/examples/full_run_synthetic.jsonl) is a
 software test fixture. The actual Olmo SFT outputs are in the team archive;
@@ -261,6 +261,20 @@ have been drawn, stratified by cue condition and field pair, for independent
 blind coding. The planned 200-response term validation and the full semantic
 analysis await verified labels. ExpertQA factual scoring needs a separate
 validation sample.
+
+The team agreed to use replacement v2 on December 3 after the original packet
+was checked against the saved reviewed-term exclusions. The agreed packet keeps
+14 C0, 18 C1, and 18 C2 responses across 18 condition-by-field-pair strata, drawn
+with seed 42 from 1,679 eligible finalized SFT term responses. Its source key,
+selection probabilities, and design weights stay in the team archive. Do not
+mix coding sheets from the original packet and replacement v2.
+
+The [original-sheet checker](docs/validation_50_audit.md) checks the frozen
+packet, coding completeness, and denominators before calculating agreement.
+Missing human labels remain unavailable; they are never filled from the judge
+or treated as zero. Keep both original coder sheets before adjudication. Judge
+comparisons use a separately supplied adjudicated sheet and report each
+reference order independently.
 
 The [December 2 matched-format update](docs/format_check_20261202.md) records
 the completed 120-case Olmo SFT check, its aggregate response-length results,
