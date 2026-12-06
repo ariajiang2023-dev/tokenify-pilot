@@ -17,13 +17,19 @@ The [prompt conditions](docs/olmo_sft_generation.md#chat-messages) are **C0** (n
 
 ## Project status
 
+**December 6 update:** Full term semantic scoring and format-check semantic scoring
+are complete. See the [analysis release](docs/semantic_analysis_20261206.md) for
+actual execution scripts, source hashes, sensitivity analyses and paired 95%
+intervals. Older dated workflow descriptions below describe their original stage.
+
 - **Main generation:** Xinyi Jiang ran Olmo 3 7B Instruct SFT. The main batch retains **3,042 of 3,050 responses**. It includes 1,800 term responses (60 terms × six question variants × five requests) and 1,242 responses across 389 ExpertQA controls (389 C0, 232 C1, 232 C2, and 389 C3). Eight ExpertQA responses were excluded.
 - **Format check:** Holding C1 wording fixed and switching to the two-turn format, including the assistant acknowledgment, shortened **111 of 120 pairs**. The median paired difference was **−182.5 tokens** (−183 among the 116 pairs where both responses stopped naturally). Xinyi Jiang ran the check. The [archive audit](scripts/audit_olmo_sft_format120.py) verifies the inputs and reproduces the [published length summary](docs/format_check_20261202.md).
-- **Human validation:** The [first 50 term responses](docs/format_check_20261202.md#independent-human-validation) have been drawn for independent blind coding by Kaycie Barron and James Fu. The main semantic scores and independent agreement estimates await verification.
+- **Semantic scoring:** Completed 3,600 valid judgments for 1,800 term responses (3,500 new evaluations plus 100 reused first-50 judgments), and 240 additional judgments for the reformatted answers.
+- **Human validation:** Both first-50 sheets were submitted and adjudicated. One sheet began with AI-drafted labels reviewed by a team member, so these form an exploratory reference, not independent blind validation. The planned 200-response independent review and ExpertQA factual scoring remain incomplete.
 
 ## Experiment provenance and contributions
 
-- **Xinyi Jiang** developed the statistical analysis plan, prepared study inputs, ran the GPT pilot and the November 23 Qwen v2 judging batch, ran the Olmo SFT main generation and 120-pair format check, and prepared the archived outputs. Xinyi also drew the first 50 Olmo SFT term responses for blind coding.
+- **Xinyi Jiang** developed the statistical analysis plan, prepared study inputs, ran the GPT pilot and the November 23 Qwen v2 judging batch, ran the Olmo SFT main generation and 120-pair format check, and prepared the archived outputs. Xinyi also drew the first 50 Olmo SFT term responses for blind coding. The December 6 release records Xinyi's full-scale two-order scoring, format semantic scoring, full-pool conflict sensitivity analyses and paired uncertainty estimates. Codex assisted with execution and analysis code; the release identifies its dependency on the existing team analysis.
 - **Kaycie Barron** led the project and developed its framing, research questions, literature review, and proposal. Kaycie selected 20 terms and second-reviewed another 20, independently coded the pilot as the second reviewer, contributed to agreement analysis and review decisions, set up Google Cloud and Gemini, and drafted and revised the report and poster.
 - **James Fu** contributed to experimental design, cue and term review, pilot adjudication, ExpertQA scoring, and validation planning. James integrated analysis and sampling code and independently audited archived judge and SFT outputs. He checked the first-50 sampling exclusions and prepared the agreed replacement v2 packet and its sampling record.
 
@@ -45,11 +51,12 @@ verified aggregate response-length results.
 | Run 3 | Development rerun using field-name labels. See the [package audit](#audit-a-field-identifier-judge-rerun). |
 | Run 4 | Development rerun with the student cue withheld. See the [Run 4 settings](#audit-a-field-identifier-judge-rerun). |
 | [November 19 preflight prompt](prompts/qwen_preflight_20261119.txt), executed November 23 | 54/54 **binary target-score agreement between the two definition orders**. Each order matched the human labels on 51/54 judgments (κ = 0.8892). Full choice labels agreed between orders on 44/45 responses. These are development-pilot estimates. |
-| [Review-clarified v2](prompts/qwen_review_clarified_v2.txt) | Prompt used to prepare 720 unscored jobs for the 120-pair format check. It explicitly labels parallel lists of distinct definitions as `multiple`. Its format-check scores and independent agreement are pending. |
+| [Review-clarified v2](prompts/qwen_review_clarified_v2.txt) | Prompt used to prepare 720 unscored jobs for the 120-pair format check. It explicitly labels parallel lists of distinct definitions as `multiple`. This was an earlier prepared job version. The completed December 6 analysis instead used the frozen November 19 prompt; see the release provenance. |
 
 The first 50 are a blind human-coding sample from the main Olmo SFT term data.
-The sampling draw did not use Qwen labels. The independent validation report
-will identify the exact judge prompt and hash used for comparison.
+The sampling draw did not use Qwen labels. The first-50 exploratory comparison used the frozen November 19 prompt, hash
+`a9faed400d3e5d7b176819cf581580abf3fef604b868cc9ce16345260b65c6c2`.
+These labels do not count toward the independent 200-response review.
 
 ## Start here
 
@@ -213,7 +220,7 @@ which conclusions are supported by the November 23 preflight.
 
 The RQ1–RQ3 tools analyze the frozen Olmo SFT response versions and a matching
 judgment export. Full-generation and judge outputs are held in the team archive.
-Formal semantic results await scoring and verification. The [input contract and
+Term semantic scoring is complete as of December 6; independent validation remains incomplete. The [input contract and
 commands](docs/full_run_analysis.md) describe how these files preserve response
 IDs, term/context identities, reference orders, ExpertQA author IDs, and
 first/repeated-run metadata.
@@ -257,10 +264,13 @@ protocol.
 ## Independent validation
 
 The main analysis uses Olmo 3 7B Instruct SFT. The first 50 term responses
-have been drawn, stratified by cue condition and field pair, for independent
-blind coding. The planned 200-response term validation and the full semantic
-analysis await verified labels. ExpertQA factual scoring needs a separate
-validation sample.
+were drawn by cue condition and field pair, and both sheets were submitted.
+One sheet used AI-drafted labels followed by human review. The adjudicated
+labels are an exploratory reference. Original sheet agreement was 35/50
+(kappa 0.58); judge-reference agreement was 35/50 in AB and 31/50 in BA
+(kappa approximately 0.61 and 0.51). Fresh independent coding of 200 responses
+remains planned. Full term scoring is complete; ExpertQA factual scoring and
+its separate validation remain incomplete.
 
 The team agreed to use replacement v2 on December 3 after the original packet
 was checked against the saved reviewed-term exclusions. The agreed packet keeps
@@ -284,3 +294,4 @@ earlier label-stratified plan and the capped-response follow-up.
 ExpertQA and the pronunciation dictionary retain their source terms. Download
 provenance and the dictionary's redistribution notice are kept under
 `tokenify_analysis/_support`; this repository does not replace their licenses.
+

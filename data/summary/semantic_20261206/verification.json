@@ -1,0 +1,68 @@
+{
+  "checked_on": "2026-12-06",
+  "status": "pass",
+  "model_calls_during_verification": 0,
+  "checks": [
+    {
+      "file": "full_order_rates.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "sensitivity_contrasts.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "conflict_composition.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "choice_cross_tabs.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "sensitivity_summary.json",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "format_semantic_arms.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "format_semantic_comparisons.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "format_semantic_summary.json",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "full_terms_audit.json",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "rq1_inference_audited.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "rq1_per_order_descriptive.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "format_inference.json",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "paired_length.csv",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "file": "format_preparation_manifest.json",
+      "result": "byte-identical to saved manuscript analysis output"
+    },
+    {
+      "analysis": "team module integration",
+      "result": "all output CSVs reproduced within 1e-10 relative/1e-12 absolute tolerance"
+    }
+  ],
+  "scope": "Offline reproduction from retained raw inputs; not independent human validation."
+}

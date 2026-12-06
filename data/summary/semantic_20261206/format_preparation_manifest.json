@@ -1,0 +1,10 @@
+{
+  "new_calls": 240,
+  "reused_calls": 480,
+  "records": 360,
+  "plan_sha256": "6c2ce65c3bc8be67663c6c79d836e6d14f73825ea2f61bba5fc72f15c9bf93a4",
+  "archive_sha256": "760f3de3d12b8c77ba2ba8777018a0a32db6eca7b03c3fa5615e43a16c96720b",
+  "system_sha256": "a9faed400d3e5d7b176819cf581580abf3fef604b868cc9ce16345260b65c6c2",
+  "new_job_sha256": "25ef5df75496021d6deb3878702d0056295f43878867c3442ddac7aed85f41fc",
+  "reuse_rule": "exact answer and reference payload; identical frozen system/model/options/think; no resampling of valid old results"
+}

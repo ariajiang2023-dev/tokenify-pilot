@@ -1,0 +1,110 @@
+{
+  "publication_date": "2026-12-06",
+  "operator": "Xinyi Jiang",
+  "code_assistance": "Codex assisted with execution and analysis code; publication is not a claim of unaided authorship.",
+  "full_terms_reuse": {
+    "expected": 3600,
+    "reused_verified": 100,
+    "new_calls_expected": 3500,
+    "prompt_sha256": "a9faed400d3e5d7b176819cf581580abf3fef604b868cc9ce16345260b65c6c2",
+    "reused_archive_sha256": "d58daa73cc09a9777e0e3205e92db7c4cc8da735572ef168c4d67e634d5a68b8"
+  },
+  "runtime_manifests": {
+    "full_terms": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 200
+      },
+      "think": false,
+      "workers": 4,
+      "runtime": {
+        "version": "0.40.21"
+      },
+      "input_sha256": "6a40132aed2e074adc444f5655690bf23116946f5ea3ee969a0c23fd37b7c69a",
+      "fingerprint": "19f50834b5d0f5a0d2293d35821b493adf909e08015aff9f9a1cceeab8eb860f",
+      "system_sha256": "a9faed400d3e5d7b176819cf581580abf3fef604b868cc9ce16345260b65c6c2",
+      "source_manifest_sha256": "70af95eedfda1e1792741251beaf312f9806954e9ec9245202bca3749c4c8ab9"
+    },
+    "format": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 200
+      },
+      "think": false,
+      "workers": 2,
+      "runtime": {
+        "version": "0.40.21"
+      },
+      "input_sha256": "25ef5df75496021d6deb3878702d0056295f43878867c3442ddac7aed85f41fc",
+      "fingerprint": "22b3af74f91e1a5ecdccfa465ddf6ef8d2762734a7ed9abbb6e5e0335099401e",
+      "system_sha256": "a9faed400d3e5d7b176819cf581580abf3fef604b868cc9ce16345260b65c6c2",
+      "source_manifest_sha256": "fd71407db98e447cab8b78e446e73d834699717759a639a4b92e08841c5fda2f"
+    }
+  },
+  "scripts": [
+    {
+      "file": "scripts/semantic_20261206/analyze_sensitivity.py",
+      "executed_source": "output/semantic_followup_20261206/analyze_sensitivity.py",
+      "executed_sha256": "b0211693cc7d922cac58d7bab300407abf893edbb9d32b5d6ab3092223e6a4be",
+      "published_sha256": "0ee8f82d70ddd0c6265232bb7d87ee68ce256b9f42099963a8936fce74bb0c8a",
+      "publication_changes": "CLI input/output paths only; calculation logic retained"
+    },
+    {
+      "file": "scripts/semantic_20261206/analyze_format_semantics.py",
+      "executed_source": "output/semantic_followup_20261206/analyze_format_semantics.py",
+      "executed_sha256": "5ea5480f5bd6ce34275be616bb3af55a8d1ea5228798da2a38eeb30ca4e5b3e6",
+      "published_sha256": "9cf9f41ec4c791f7541496e29718ff23e6f69e2dcb052cf1b4abb2d5ac82d41a",
+      "publication_changes": "CLI input/output paths only; calculation logic retained"
+    },
+    {
+      "file": "scripts/semantic_20261206/analyze_format.py",
+      "executed_source": "output/statistical_appendix_20261206/analyze_format.py",
+      "executed_sha256": "6998a21ba1ab16c95c1feb0834102d7703e4c83b5b8aa3a5e44a7e76d32535e4",
+      "published_sha256": "c20cfc159894e0a3155fbe9582070e6f3371fbd51703a039afaed175a65e1c65",
+      "publication_changes": "CLI input/output paths only; calculation logic retained"
+    },
+    {
+      "file": "scripts/semantic_20261206/audit_full_terms.py",
+      "executed_source": "output/statistical_appendix_20261206/audit_full_terms.py",
+      "executed_sha256": "956297f54f61114c18813eed4b72bff7ac03fa8ff43561f27d84bd80df34ce92",
+      "published_sha256": "9c474c0ed66f87b7590539b67578fe8b3a3f95a92130096c82421d87416ab4fa",
+      "publication_changes": "CLI input/output paths only; calculation logic retained"
+    },
+    {
+      "file": "scripts/semantic_20261206/prepare_format_scoring.py",
+      "executed_source": "output/semantic_followup_20261206/prepare_format_scoring.py",
+      "executed_sha256": "b840ea71f0843e462e88e7dcde85179e2a9d3a9e20a0da06730572adeae69841",
+      "published_sha256": "7cf79e1769ea0d6c0c00399d18cec7ca6e4d9aebd7cfdc561590a296f94dddee",
+      "publication_changes": "CLI input/output paths only; calculation logic retained"
+    },
+    {
+      "file": "scripts/semantic_20261206/judge_local_parallel2.py",
+      "executed_source": "output/semantic_followup_20261206/judge_local_parallel2.py",
+      "executed_sha256": "402d04941f240addd2742e335079e7cb28cfc5a4e4d55baadeb56f4d285b70cb",
+      "published_sha256": "402d04941f240addd2742e335079e7cb28cfc5a4e4d55baadeb56f4d285b70cb",
+      "publication_changes": "byte-identical to executed script"
+    },
+    {
+      "file": "scripts/semantic_20261206/summarize_full_terms.py",
+      "executed_source": "outputs/Ollama_Tokenify_Full_Terms_AB_BA/summarize_full_terms.py",
+      "executed_sha256": "92c15373a06d275e9f95cff3e09a80597269c04aa7777f9c3d58978624488ca6",
+      "published_sha256": "91cc14acbd00f1fa48841a6e9a74dc9cfc3657a0c115ce26f37ad9f20467b053",
+      "publication_changes": "CLI input/output paths only; calculation logic retained"
+    }
+  ],
+  "team_analysis_dependency": "summarize_full_terms.py calls the archived tokenify_analysis full_run/full_run_io integration, previously contributed by James Fu. The later audit reconstructs scores and checks them against that analysis.",
+  "source_hashes": {
+    "outputs/sft_review_update_20261115/responses_primary_extended.jsonl": "d31a55c3ba08010d7584f6953925275b94e6ddb30880d812f4c6c50be615feda",
+    "outputs/Ollama_Tokenify_Full_Terms_AB_BA/judgments/results.json": "fd9c2c3d91cae500f54bcb2cc791dfce777fc2aabd8bece4071d4a5b1eec0eaf",
+    "outputs/Ollama_Tokenify_Full_Terms_AB_BA/judge_jobs_3600_AB_BA.jsonl": "6a40132aed2e074adc444f5655690bf23116946f5ea3ee969a0c23fd37b7c69a",
+    "output/semantic_followup_20261206/format_records.jsonl": "3085410d6dc3f907d04616a04fb9e315c57c15293c011157b780d02f05535222",
+    "output/semantic_followup_20261206/format_reused_judgments.json": "05f8a72e785616367ed6b787a671cb31ecaaf3d0a5c2569539ba66e8054ee2d2",
+    "output/semantic_followup_20261206/format_judgments/results.json": "b922e51dd31cf18d8a2b3b92fb7b4feb06366aabfdb43c09ff85a84da6a83fa2"
+  }
+}

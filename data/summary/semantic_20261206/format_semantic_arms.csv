@@ -1,0 +1,7 @@
+arm,order,n,chosen,multiple,choice_order_conflicts
+original_C1,AB,120,81,13,17
+original_C1,BA,120,82,7,17
+two_turn_C1,AB,120,73,12,24
+two_turn_C1,BA,120,72,7,24
+original_C2,AB,120,55,4,21
+original_C2,BA,120,57,5,21

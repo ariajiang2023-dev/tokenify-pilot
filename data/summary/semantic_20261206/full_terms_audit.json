@@ -1,0 +1,135 @@
+{
+  "calls": 3600,
+  "valid_calls": 3600,
+  "unique_responses": 1800,
+  "order_choice_conflicts": 323,
+  "conflicts_by_condition": {
+    "C2": 119,
+    "C0": 81,
+    "C1": 123
+  },
+  "order_choice_agreement": 0.8205555555555556,
+  "comparisons": [
+    {
+      "condition": "C1",
+      "metric": "chose_target",
+      "n_terms": 6,
+      "mean_delta": 0.5833333333333334,
+      "ci95_low": 0.22488282219808475,
+      "ci95_high": 0.941783844468582,
+      "t": 4.183300132670378,
+      "df": 5,
+      "p_raw": 0.008627407845019445,
+      "included_terms": [
+        "cs_med_01",
+        "cs_psych_04",
+        "cs_psych_14",
+        "med_stats_14",
+        "psych_stats_03",
+        "psych_stats_13"
+      ],
+      "p_holm_six_tests": 0.05176444707011667
+    },
+    {
+      "condition": "C2",
+      "metric": "chose_target",
+      "n_terms": 6,
+      "mean_delta": 0.48611111111111116,
+      "ci95_low": 0.1432924941671786,
+      "ci95_high": 0.8289297280550437,
+      "t": 3.645042394321242,
+      "df": 5,
+      "p_raw": 0.014824986854962561,
+      "included_terms": [
+        "cs_psych_04",
+        "med_stats_06",
+        "med_stats_14",
+        "psych_stats_03",
+        "psych_stats_06",
+        "psych_stats_08"
+      ],
+      "p_holm_six_tests": 0.0741249342748128
+    },
+    {
+      "condition": "C1",
+      "metric": "mentioned_target",
+      "n_terms": 4,
+      "mean_delta": 0.27083333333333337,
+      "ci95_low": -0.02319232157755796,
+      "ci95_high": 0.5648589882442248,
+      "t": 2.931419509211033,
+      "df": 3,
+      "p_raw": 0.060930743070579926,
+      "included_terms": [
+        "cs_psych_04",
+        "med_stats_14",
+        "psych_stats_03",
+        "psych_stats_13"
+      ],
+      "p_holm_six_tests": 0.22209592480431833
+    },
+    {
+      "condition": "C2",
+      "metric": "mentioned_target",
+      "n_terms": 5,
+      "mean_delta": 0.1833333333333333,
+      "ci95_low": -0.04098861686149183,
+      "ci95_high": 0.4076552835281584,
+      "t": 2.2691267417693446,
+      "df": 4,
+      "p_raw": 0.08581037844004441,
+      "included_terms": [
+        "cs_psych_04",
+        "med_stats_14",
+        "psych_stats_03",
+        "psych_stats_06",
+        "psych_stats_08"
+      ],
+      "p_holm_six_tests": 0.22209592480431833
+    },
+    {
+      "condition": "C1",
+      "metric": "listed_several",
+      "n_terms": 6,
+      "mean_delta": -0.3055555555555555,
+      "ci95_low": -0.6216791921515077,
+      "ci95_high": 0.010568081040396637,
+      "t": -2.484646732989441,
+      "df": 5,
+      "p_raw": 0.055523981201079584,
+      "included_terms": [
+        "cs_med_01",
+        "cs_psych_04",
+        "cs_psych_14",
+        "med_stats_14",
+        "psych_stats_03",
+        "psych_stats_13"
+      ],
+      "p_holm_six_tests": 0.22209592480431833
+    },
+    {
+      "condition": "C2",
+      "metric": "listed_several",
+      "n_terms": 6,
+      "mean_delta": -0.25,
+      "ci95_low": -0.5628812571757882,
+      "ci95_high": 0.06288125717578813,
+      "t": -2.0539595906443733,
+      "df": 5,
+      "p_raw": 0.09516194944402621,
+      "included_terms": [
+        "cs_psych_04",
+        "med_stats_06",
+        "med_stats_14",
+        "psych_stats_03",
+        "psych_stats_06",
+        "psych_stats_08"
+      ],
+      "p_holm_six_tests": 0.22209592480431833
+    }
+  ],
+  "multiplicity": "Holm across all six RQ1 contrasts (two cue conditions x three metrics), added after descriptive analysis; keep the original unadjusted results.",
+  "limitation": "Complete-case estimates retain only 4-6 of 60 terms. Missingness depends on judge disagreement, so these are selected-subset diagnostics, not full-pool estimates. Independent human validation remains incomplete.",
+  "clarification": "No separate clarification flags were scored; zero-valued asks/no_answer rows in team output are structural placeholders, not evidence of absence. Report their combined category only.",
+  "results_sha256": "fd9c2c3d91cae500f54bcb2cc791dfce777fc2aabd8bece4071d4a5b1eec0eaf"
+}

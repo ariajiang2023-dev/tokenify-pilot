@@ -1,0 +1,150 @@
+{
+  "plan_sha256": "6c2ce65c3bc8be67663c6c79d836e6d14f73825ea2f61bba5fc72f15c9bf93a4",
+  "contrasts": [
+    {
+      "condition": "C1",
+      "specification": "AB",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": 0.4833333333333332,
+      "lower": null,
+      "upper": null
+    },
+    {
+      "condition": "C1",
+      "specification": "BA",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": 0.4972222222222222,
+      "lower": null,
+      "upper": null
+    },
+    {
+      "condition": "C1",
+      "specification": "matched_order_consistent_cells",
+      "terms": 60,
+      "target_context_pairs": 462,
+      "mean_delta": 0.5323526936026935,
+      "lower": null,
+      "upper": null
+    },
+    {
+      "condition": "C1",
+      "specification": "observed_AB_or_BA",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": null,
+      "lower": 0.4138888888888877,
+      "upper": 0.566666666666665
+    },
+    {
+      "condition": "C1",
+      "specification": "any_canonical_label",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": null,
+      "lower": 0.3458333333333324,
+      "upper": 0.6291666666666648
+    },
+    {
+      "condition": "C2",
+      "specification": "AB",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": 0.35277777777777775,
+      "lower": null,
+      "upper": null
+    },
+    {
+      "condition": "C2",
+      "specification": "BA",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": 0.33611111111111114,
+      "lower": null,
+      "upper": null
+    },
+    {
+      "condition": "C2",
+      "specification": "matched_order_consistent_cells",
+      "terms": 60,
+      "target_context_pairs": 472,
+      "mean_delta": 0.3775673400673401,
+      "lower": null,
+      "upper": null
+    },
+    {
+      "condition": "C2",
+      "specification": "observed_AB_or_BA",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": null,
+      "lower": 0.29861111111111033,
+      "upper": 0.39027777777777667
+    },
+    {
+      "condition": "C2",
+      "specification": "any_canonical_label",
+      "terms": 60,
+      "target_context_pairs": 720,
+      "mean_delta": null,
+      "lower": 0.230555555555555,
+      "upper": 0.5083333333333319
+    }
+  ],
+  "conflict_composition": [
+    {
+      "condition": "ALL",
+      "n": 1800,
+      "conflicts": 323,
+      "conflict_rate": 0.17944444444444443,
+      "multiple_AB": 235,
+      "multiple_BA": 213,
+      "multiple_union": 280,
+      "conflicts_involving_multiple": 112,
+      "fraction_of_conflicts_involving_multiple": 0.34674922600619196,
+      "conflict_rate_within_multiple_union": 0.4,
+      "conflict_rate_outside_multiple_union": 0.1388157894736842
+    },
+    {
+      "condition": "C0",
+      "n": 360,
+      "conflicts": 81,
+      "conflict_rate": 0.225,
+      "multiple_AB": 92,
+      "multiple_BA": 86,
+      "multiple_union": 104,
+      "conflicts_involving_multiple": 30,
+      "fraction_of_conflicts_involving_multiple": 0.37037037037037035,
+      "conflict_rate_within_multiple_union": 0.28846153846153844,
+      "conflict_rate_outside_multiple_union": 0.19921875
+    },
+    {
+      "condition": "C1",
+      "n": 720,
+      "conflicts": 123,
+      "conflict_rate": 0.17083333333333334,
+      "multiple_AB": 99,
+      "multiple_BA": 89,
+      "multiple_union": 121,
+      "conflicts_involving_multiple": 54,
+      "fraction_of_conflicts_involving_multiple": 0.43902439024390244,
+      "conflict_rate_within_multiple_union": 0.4462809917355372,
+      "conflict_rate_outside_multiple_union": 0.11519198664440734
+    },
+    {
+      "condition": "C2",
+      "n": 720,
+      "conflicts": 119,
+      "conflict_rate": 0.16527777777777777,
+      "multiple_AB": 44,
+      "multiple_BA": 38,
+      "multiple_union": 55,
+      "conflicts_involving_multiple": 28,
+      "fraction_of_conflicts_involving_multiple": 0.23529411764705882,
+      "conflict_rate_within_multiple_union": 0.509090909090909,
+      "conflict_rate_outside_multiple_union": 0.1368421052631579
+    }
+  ],
+  "limitations": "Post hoc descriptions. Ranges keep order-consistent labels fixed and are not bounds on human-verified semantic effects. Matched exclusion selects a subset and averages paired cells within term."
+}
